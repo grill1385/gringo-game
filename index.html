@@ -11,13 +11,13 @@
 <meta name="author" content="GRILL">
 <meta name="robots" content="index, follow">
 <meta name="language" content="Portuguese">
-<link rel="canonical" href="https://jogodogringo.com/">
+<link rel="canonical" href="https://grill1385.github.io/gringo-game/">
 
 <!-- Open Graph (partilha nas redes sociais) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jogo do Gringo — Regras Oficiais">
 <meta property="og:description" content="Regras oficiais do Jogo do Gringo: pontuações, habilidades das cartas de figura, jogar por cima e critérios de desempate. Tudo o que precisas para jogar a sério.">
-<meta property="og:url" content="https://jogodogringo.com/">
+<meta property="og:url" content="https://grill1385.github.io/gringo-game/">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:site_name" content="Jogo do Gringo">
 
@@ -361,7 +361,7 @@
     font-size: 1rem;
   }
 
-  .pts-neg { color: var(--red-light) !important; }
+  .pts-neg { color: #6fbf73 !important; }
   .pts-zero { color: #6fbf73 !important; }
 
   .suit-icon { font-size: 1.1rem; margin-right: 0.3rem; }
@@ -1173,8 +1173,20 @@
         </div>
       </div>
 
-      <h3 style="font-family:'Playfair Display',serif; color:var(--white); margin:1.5rem 0 0.75rem; font-size:1.1rem">Jogar por cima com carta de um oponente</h3>
-      <p>Se um jogador souber o valor de uma carta de um adversário (através de habilidades de cartas), pode jogar essa carta para a pilha. Se válida, pode escolher uma das suas cartas e passá-la <strong style="color:var(--gold)">virada para baixo</strong> ao oponente. Nenhum dos dois pode ver essa carta.</p>
+      <div class="highlight danger">
+        ⚠️ Após uma jogada por cima <strong> inválida</strong> <strong style="color:var(--gold)">não é permitido</strong> que o jogador repita a jogada. Deve apenas receber a penalização para que o jogo possa prosseguir.
+      </div>
+
+      <div class="step">
+          <div>
+            <h2 style="font-family:'Playfair Display',serif; color:var(--white); margin:1.0rem 0 1.0rem; font-size:1.4rem">Jogar por cima com carta de <strong style="color:var(--gold)">carta um oponente</strong> </h2>
+            <p>Se, no decorrer do jogo, um jogador ficar a saber o valor da carta de um adversário (através de habilidades de cartas), pode usar essa informação a seu favor ao jogar essa carta por <strong style="color:var(--gold)">por cima</strong> a pilha. Se a jogada for válida, pode escolher uma das suas cartas e passá-la <strong style="color:var(--gold)">virada para baixo</strong> ao oponente, reduzindo assim o seu número de cartas. Nenhum dos dois pode ver essa carta.</p>
+            <p> </p>
+            <p>No caso do jogador adversário também tentar jogar a sua própria carta <strong style="color:var(--gold)">por cima</strong>, e se o vencedor da disputa não for claro, é dada prioridade ao jogador "dono" da carta. </p>
+          </div>
+        
+
+      </div>
     </div>
   </div>
 </section>
@@ -1240,7 +1252,7 @@
     </div>
 
     <div class="reveal">
-      <p>Em caso de empate entre dois ou mais jogadores na menor pontuação, aplicam-se os seguintes critérios, pela ordem indicada:</p>
+      <p>Em <strong style="color:var(--gold)">caso de empate entre dois ou mais jogadores</strong> (na menor pontuação), aplicam-se os seguintes critérios, pela ordem indicada:</p>
 
       <div class="tiebreak-list">
         <div class="tiebreak-item">
