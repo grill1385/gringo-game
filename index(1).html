@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo do Gringo — Regras Oficiais</title>
+
+<!-- ── SEO ─────────────────────────────────────────────────── -->
+<meta name="description" content="Regras oficiais do Jogo do Gringo — o jogo de cartas competitivo onde o objetivo é ter a menor pontuação possível. Aprende a jogar, as pontuações, habilidades das cartas e critérios de desempate.">
+<meta name="keywords" content="jogo do gringo, regras gringo, jogo de cartas gringo, como jogar gringo, regras oficiais gringo, jogo cartas portugal, card game gringo rules">
+<meta name="author" content="GRILL">
+<meta name="robots" content="index, follow">
+<meta name="language" content="Portuguese">
+<link rel="canonical" href="https://jogodogringo.com/">
+
+<!-- Open Graph (partilha nas redes sociais) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jogo do Gringo — Regras Oficiais">
+<meta property="og:description" content="Regras oficiais do Jogo do Gringo: pontuações, habilidades das cartas de figura, jogar por cima e critérios de desempate. Tudo o que precisas para jogar a sério.">
+<meta property="og:url" content="https://jogodogringo.com/">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="Jogo do Gringo">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jogo do Gringo — Regras Oficiais">
+<meta name="twitter:description" content="Regras oficiais do Jogo do Gringo — o jogo de cartas competitivo português.">
+
+<!-- Schema.org JSON-LD (dados estruturados para Google) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Jogo do Gringo — Regras Oficiais",
+  "description": "Regras oficiais do Jogo do Gringo, um jogo de cartas competitivo para 3 a 8 jogadores com baralho de 54 cartas.",
+  "inLanguage": "pt-PT",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GRILL",
+    "email": "grillfeup@gmail.com"
+  },
+  "about": {
+    "@type": "Game",
+    "name": "Jogo do Gringo",
+    "numberOfPlayers": "3-8",
+    "gameItem": "Baralho de 54 cartas"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: rgba(255,255,255,0.07);
+    --gold: #c9a84c;
+    --gold-light: #e8c97e;
+    --red: #c0392b;
+    --red-light: #e74c3c;
+    --white: #f0ede8;
+    --muted: #7a7a8a;
+    --card-white: #f5f3ee;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ─────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+    opacity: 0.3;
+  }
+
+  /* ── NAV ────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,13,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center;
+    height: 64px; gap: 0;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-right: auto;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .nav-logo .suit { font-size: 1.3rem; }
+
+  .nav-links {
+    display: flex; list-style: none;
+    gap: 0.1rem;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+
+  .hamburger span {
+    width: 22px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ── HERO ───────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(192,57,43,0.06) 0%, transparent 50%);
+  }
+
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-text h1 .line1 { color: var(--white); display: block; }
+  .hero-text h1 .line2 {
+    color: var(--gold);
+    display: block;
+    -webkit-text-stroke: 1px var(--gold);
+  }
+
+  .hero-text p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 420px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badges {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+  }
+
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .badge .suit { color: var(--gold); }
+  .badge .suit.red { color: var(--red-light); }
+
+  /* ── CARD SPREAD VISUAL ─────────────────────────────────── */
+  .hero-cards {
+    position: relative;
+    height: 380px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .card-visual {
+    position: absolute;
+    width: 140px; height: 196px;
+    background: var(--card-white);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.1);
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 0.8rem;
+    transform-origin: bottom center;
+    transition: transform 0.3s ease;
+  }
+
+  .card-visual:hover { transform: translateY(-8px) !important; }
+
+  .card-corner {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.1;
+  }
+
+  .card-corner.bottom { transform: rotate(180deg); align-self: flex-end; }
+
+  .card-suit-big {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    opacity: 0.9;
+  }
+
+  .card-visual.red .card-corner,
+  .card-visual.red .card-suit-big { color: var(--red); }
+
+  .cv1 { transform: rotate(-20deg) translate(-70px, 20px); z-index: 1; }
+  .cv2 { transform: rotate(-8deg) translate(-20px, -10px); z-index: 2; }
+  .cv3 { transform: rotate(5deg) translate(30px, 5px); z-index: 3; }
+  .cv4 { transform: rotate(18deg) translate(75px, 25px); z-index: 2; }
+
+  /* ── SECTIONS ───────────────────────────────────────────── */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 900px; margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    min-width: 60px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .section-icon {
+    font-size: 1.8rem;
+    margin-left: auto;
+    opacity: 0.5;
+  }
+
+  section:nth-child(even) { background: var(--surface); }
+
+  p { color: #c0bdb8; margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── REQUIREMENTS GRID ──────────────────────────────────── */
+  .req-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 1.5rem;
+  }
+
+  .req-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .req-card .req-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .req-card strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .req-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+  /* ── SCORE TABLE ────────────────────────────────────────── */
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .score-table th {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .score-table td {
+    padding: 0.85rem 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: #c0bdb8;
+  }
+
+  .score-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .score-table .pts {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .pts-neg { color: var(--red-light) !important; }
+  .pts-zero { color: #6fbf73 !important; }
+
+  .suit-icon { font-size: 1.1rem; margin-right: 0.3rem; }
+
+  /* ── ABILITIES CARDS ─────────────────────────────────────── */
+  .ability-strip {
+    display: flex; gap: 1.5rem;
+    margin: 2rem 0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ability-card-wrap { position: relative; }
+
+  .ability-card {
+    width: 160px; height: 220px;
+    background: var(--card-white);
+    border-radius: 14px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 0.9rem;
+    user-select: none;
+  }
+
+  .ability-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 2px var(--gold);
+  }
+
+  .ability-card.active {
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 3px var(--gold);
+  }
+
+  .ability-card .ac-corner {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 900;
+    color: #1a1a1a; line-height: 1;
+  }
+
+  .ability-card .ac-corner .ac-suit { font-size: 0.9rem; display: block; }
+  .ability-card .ac-bottom { transform: rotate(180deg); align-self: flex-end; }
+
+  .ability-card .ac-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.8rem; line-height: 1;
+  }
+
+  .ability-card.red .ac-corner,
+  .ability-card.red .ac-center { color: var(--red); }
+
+  .ability-card .ac-label {
+    position: absolute;
+    bottom: -30px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem; font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── ABILITY POPUP ──────────────────────────────────────── */
+  .ability-popup {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 40px);
+    left: 50%; transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    width: 280px;
+    z-index: 50;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.8);
+  }
+
+  .ability-popup::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: var(--gold);
+  }
+
+  .ability-popup.active { display: block; animation: popIn 0.2s ease; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  .ability-popup h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 1rem;
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .ability-popup p {
+    font-size: 0.85rem; color: #b0ada8; line-height: 1.6; margin: 0;
+  }
+
+  /* ── STEPS ──────────────────────────────────────────────── */
+  .steps {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .step {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .step:hover { border-color: rgba(201,168,76,0.3); }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--gold); opacity: 0.5;
+    min-width: 32px; line-height: 1.3;
+  }
+
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); margin-bottom: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .step p { margin: 0; font-size: 0.88rem; }
+
+  /* ── HIGHLIGHT BOX ──────────────────────────────────────── */
+  .highlight {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+    color: #b8b5af;
+  }
+
+  .highlight.danger {
+    background: rgba(192,57,43,0.06);
+    border-color: rgba(192,57,43,0.3);
+    border-left-color: var(--red-light);
+  }
+
+  /* ── JOGAR POR CIMA ─────────────────────────────────────── */
+  .play-demo {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .play-demo h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); margin-bottom: 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+
+  .demo-row {
+    display: flex; align-items: center; gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .demo-card-mini {
+    background: var(--card-white);
+    border-radius: 8px;
+    width: 50px; height: 70px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.2rem;
+    color: #1a1a1a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+
+  .demo-card-mini.red { color: var(--red); }
+  .demo-card-mini.glow { box-shadow: 0 0 0 2px var(--gold), 0 4px 20px rgba(201,168,76,0.3); }
+
+  .arrow {
+    color: var(--muted); font-size: 1.2rem;
+  }
+
+  .demo-label {
+    font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── END CONDITIONS ─────────────────────────────────────── */
+  .end-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 1.5rem;
+  }
+
+  .end-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .end-card:hover { border-color: rgba(201,168,76,0.3); }
+  .end-card .end-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .end-card h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .end-card p { font-size: 0.83rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* ── TIEBREAK ───────────────────────────────────────────── */
+  .tiebreak-list {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .tiebreak-item {
+    display: flex; gap: 1rem; align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+  }
+
+  .tb-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; color: var(--gold); font-size: 0.85rem;
+  }
+
+  .tb-text h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 0.95rem; margin-bottom: 0.2rem;
+  }
+
+  .tb-text p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .suits { font-size: 1.8rem; margin-bottom: 0.75rem; letter-spacing: 0.3em; }
+  footer p { color: var(--muted); font-size: 0.82rem; }
+
+  /* ── DIVIDER ────────────────────────────────────────────── */
+  .suit-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2rem 0;
+    opacity: 0.3;
+  }
+
+  .suit-divider::before,
+  .suit-divider::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--border);
+  }
+
+  .suit-divider span { font-size: 0.9rem; }
+
+  /* ── SCROLL REVEAL ──────────────────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-cards { height: 240px; margin-top: 2rem; order: -1; }
+    .card-visual { width: 100px; height: 140px; }
+    .card-suit-big { font-size: 2.5rem; }
+    .cv1 { transform: rotate(-20deg) translate(-50px, 10px); }
+    .cv2 { transform: rotate(-8deg) translate(-15px, -5px); }
+    .cv3 { transform: rotate(5deg) translate(20px, 5px); }
+    .cv4 { transform: rotate(18deg) translate(55px, 15px); }
+    .req-grid { grid-template-columns: 1fr; }
+    .end-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,13,15,0.97); border-bottom: 1px solid var(--border); padding: 1rem; gap: 0.25rem; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 0.6rem 1rem; }
+    .hamburger { display: flex; }
+    .ability-popup { left: 0; transform: none; }
+    .ability-popup::after { left: 80px; transform: none; }
+  }
+  /* ── CONTACT SECTION ────────────────────────────────────── */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .contact-info p { font-size: 0.95rem; }
+
+  .contact-email-link {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    margin-top: 1rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    padding: 0.85rem 1.2rem;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .contact-email-link:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--muted); }
+
+  .form-submit {
+    background: var(--gold);
+    color: #0d0d0f;
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .form-submit:active { transform: translateY(0); }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  .form-success {
+    display: none;
+    background: rgba(111,191,115,0.1);
+    border: 1px solid rgba(111,191,115,0.3);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    color: #6fbf73;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    .form-submit { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="suit">♠</span> Jogo do Gringo
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#requisitos">Requisitos</a></li>
+      <li><a href="#objetivo">Objetivo</a></li>
+      <li><a href="#pontuacao">Pontuação</a></li>
+      <li><a href="#funcionamento">Funcionamento</a></li>
+      <li><a href="#porcima">Por Cima</a></li>
+      <li><a href="#finalizacao">Finalização</a></li>
+      <li><a href="#desempate">Desempate</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <h1>
+        <span class="line1">Jogo do</span>
+        <span class="line2">Gringo</span>
+      </h1>
+      <p>Um jogo de cartas competitivo onde o objetivo é simples: ter a menor pontuação possível. Memoriza, calcula e supera os teus adversários.</p>
+      <div class="hero-badges">
+        <span class="badge"><span class="suit">♠</span> 3–8 Jogadores</span>
+        <span class="badge"><span class="suit red">♥</span> 54 Cartas</span>
+        <span class="badge"><span class="suit">♣</span> GRILL © 2024</span>
+      </div>
+    </div>
+    <div class="hero-cards reveal">
+      <div class="card-visual cv1">
+        <div class="card-corner">A<span style="font-size:0.8rem">♠</span></div>
+        <div class="card-suit-big">♠</div>
+        <div class="card-corner bottom">A<span style="font-size:0.8rem">♠</span></div>
+      </div>
+      <div class="card-visual cv2 red">
+        <div class="card-corner">K<span style="font-size:0.8rem">♥</span></div>
+        <div class="card-suit-big">♥</div>
+        <div class="card-corner bottom">K<span style="font-size:0.8rem">♥</span></div>
+      </div>
+      <div class="card-visual cv3">
+        <div class="card-corner">J<span style="font-size:0.8rem">♣</span></div>
+        <div class="card-suit-big">♣</div>
+        <div class="card-corner bottom">J<span style="font-size:0.8rem">♣</span></div>
+      </div>
+      <div class="card-visual cv4 red">
+        <div class="card-corner">Q<span style="font-size:0.8rem">♦</span></div>
+        <div class="card-suit-big">♦</div>
+        <div class="card-corner bottom">Q<span style="font-size:0.8rem">♦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. REQUISITOS -->
+<section id="requisitos">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Requisitos para Jogar</h2>
+      <span class="section-icon">♠</span>
+    </div>
+    <div class="req-grid reveal">
+      <div class="req-card">
+        <span class="req-icon">🃏</span>
+        <strong>Baralho</strong>
+        <p>1 baralho de 54 cartas — 13 cartas por naipe mais 2 Jokers</p>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">👥</span>
+        <strong>Jogadores</strong>
+        <p>Entre 3 a 8 jogadores. Recomendado entre 4 a 6 para melhor experiência.</p>
+      </div>
+      <div class="req-card">
+        <span class="req-icon">🪵</span>
+        <strong>Superfície</strong>
+        <p>Uma mesa, chão liso, ou qualquer superfície onde as cartas possam ser colocadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. OBJETIVO -->
+<section id="objetivo">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Objetivo do Jogo</h2>
+      <span class="section-icon">♥</span>
+    </div>
+    <div class="reveal">
+      <p>O Gringo é um jogo competitivo onde cada jogador tenta obter, no somatório da pontuação de todas as suas cartas, <strong style="color:var(--gold)">o menor valor possível</strong>. Cada jogador possui as suas próprias cartas em jogo e, a cada turno, recebe uma nova carta do baralho.</p>
+      <p>O jogador pode então escolher se a joga diretamente para a pilha de jogo, ou se a mantém e troca por uma das suas cartas atuais, que enviará para a pilha de jogo.</p>
+
+      <div class="highlight">
+        💡 A chave está na <strong>memorização e premeditação</strong>: cada jogador deve recordar os valores das suas cartas (e as dos adversários) para tomar as melhores decisões em cada turno.
+      </div>
+
+      <p>A cada jogada, os jogadores devem deliberar tendo em conta vários fatores:</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">?</span>
+          <div>
+            <h4>A carta que recebi vale mais ou menos?</h4>
+            <p>É maior ou menor do que todas as cartas que conheço no meu jogo atual?</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">?</span>
+          <div>
+            <h4>Quantos turnos faltam?</h4>
+            <p>Quantas cartas restam no baralho? Quando irá o jogo terminar?</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">?</span>
+          <div>
+            <h4>Cartas dos adversários</h4>
+            <p>Quantas cartas têm os meus oponentes? Quantas cartas iguais a esta já saíram?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PONTUAÇÃO -->
+<section id="pontuacao">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Pontuação e Habilidades</h2>
+      <span class="section-icon">♦</span>
+    </div>
+
+    <div class="reveal">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>Carta</th>
+            <th>Naipe</th>
+            <th>Pontuação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🃏 Joker</td>
+            <td>—</td>
+            <td class="pts pts-zero">0 pts</td>
+          </tr>
+          <tr>
+            <td><span class="suit-icon">♠♥♣♦</span> Ás</td>
+            <td>Todos</td>
+            <td class="pts">1 pt</td>
+          </tr>
+          <tr>
+            <td>2 ao 10</td>
+            <td>Todos</td>
+            <td class="pts">Valor próprio</td>
+          </tr>
+          <tr>
+            <td><span class="suit-icon">♦</span> Dama</td>
+            <td>Todos</td>
+            <td class="pts">10 pts</td>
+          </tr>
+          <tr>
+            <td><span class="suit-icon">♦</span> Valete</td>
+            <td>Todos</td>
+            <td class="pts">10 pts</td>
+          </tr>
+          <tr>
+            <td><span class="suit-icon" style="color:#222">♠♣</span> Rei Preto</td>
+            <td>Paus / Espadas</td>
+            <td class="pts">10 pts</td>
+          </tr>
+          <tr>
+            <td><span class="suit-icon" style="color:var(--red)">♥♦</span> Rei Vermelho</td>
+            <td>Copas / Ouros</td>
+            <td class="pts pts-neg">−3 pts</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HABILIDADES -->
+    <div class="suit-divider"><span>♠ ♥ ♣ ♦</span></div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:0.5rem; color:var(--white)">Habilidades das Cartas de Figura</h3>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:2rem;">Clica em cada carta para ver a sua habilidade especial. A habilidade é <strong style="color:var(--white)">opcional</strong> e deve ser ativada no turno em que a carta é jogada.</p>
+    </div>
+
+    <div class="ability-strip reveal">
+
+      <!-- DAMA -->
+      <div class="ability-card-wrap">
+        <div class="ability-card red" id="card-q" onclick="toggleAbility('q')">
+          <div class="ac-corner">Q<span class="ac-suit">♦</span></div>
+          <div class="ac-center">♦</div>
+          <div class="ac-corner ac-bottom">Q<span class="ac-suit">♦</span></div>
+        </div>
+        <span class="ac-label">Dama</span>
+        <div class="ability-popup" id="popup-q">
+          <h4>♦ Habilidade da Dama</h4>
+          <p>Quando uma Dama é jogada para a pilha de jogo, o jogador pode <strong>ver uma das suas próprias cartas</strong>. Útil para relembrar uma carta que já não saiba o valor.</p>
+        </div>
+      </div>
+
+      <!-- VALETE -->
+      <div class="ability-card-wrap">
+        <div class="ability-card" id="card-j" onclick="toggleAbility('j')">
+          <div class="ac-corner">J<span class="ac-suit">♠</span></div>
+          <div class="ac-center">♠</div>
+          <div class="ac-corner ac-bottom">J<span class="ac-suit">♠</span></div>
+        </div>
+        <span class="ac-label">Valete</span>
+        <div class="ability-popup" id="popup-j">
+          <h4>♠ Habilidade do Valete</h4>
+          <p>Quando um Valete é jogado, o jogador pode <strong>trocar uma carta sua com a de um oponente</strong>, ou trocar a carta de um oponente com a de outro — <em>sem ver nenhuma das cartas</em>.</p>
+        </div>
+      </div>
+
+      <!-- REI -->
+      <div class="ability-card-wrap">
+        <div class="ability-card" id="card-k" onclick="toggleAbility('k')">
+          <div class="ac-corner">K<span class="ac-suit">♣</span></div>
+          <div class="ac-center">♣</div>
+          <div class="ac-corner ac-bottom">K<span class="ac-suit">♣</span></div>
+        </div>
+        <span class="ac-label">Rei</span>
+        <div class="ability-popup" id="popup-k">
+          <h4>♣ Habilidade do Rei</h4>
+          <p>Quando um Rei é jogado, o jogador pode <strong>ver uma carta de um oponente</strong> e decidir se a troca com uma sua. Se optar pela troca, <em>não poderá ver a sua própria carta</em>.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:3rem" class="reveal">
+      <div class="highlight">
+        💡 Se uma destas cartas for jogada via "Jogar por Cima", o jogador que a efetuou também pode ativar a habilidade — mas apenas após o jogador cujo turno está a decorrer o ter feito (se assim o escolher).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FUNCIONAMENTO -->
+<section id="funcionamento">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Funcionamento do Jogo</h2>
+      <span class="section-icon">♣</span>
+    </div>
+
+    <div class="reveal">
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h4>Distribuição inicial</h4>
+            <p>Cada jogador recebe <strong style="color:var(--gold)">4 cartas viradas para baixo</strong>, dispostas à sua frente da forma que achar mais conveniente. O restante baralho é colocado no centro.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h4>Ver 2 cartas iniciais</h4>
+            <p>Cada jogador pode ver <strong style="color:var(--gold)">2 das suas 4 cartas</strong> antes de começar. Poderá vê-las quantas vezes quiser até ao começo da sua primeira jogada.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h4>Ordem de jogo</h4>
+            <p>No primeiro jogo, começa quem distribuiu as cartas. Nos jogos seguintes, começa quem venceu o jogo anterior. O jogo decorre <strong style="color:var(--gold)">para a direita</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div>
+            <h4>Turno: retirar carta</h4>
+            <p>No seu turno, o jogador <strong style="color:var(--gold)">retira uma carta do baralho</strong> e vê-a apenas ele. Decide então se a mantém ou descarta.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">5a</span>
+          <div>
+            <h4>Manter a carta</h4>
+            <p>Coloca a carta recebida na posição de uma das suas cartas em jogo (virada para baixo) e envia essa carta antiga para a <strong style="color:var(--gold)">pilha de jogo</strong> (virada para cima).</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">5b</span>
+          <div>
+            <h4>Descartar a carta</h4>
+            <p>Joga a carta diretamente para a pilha de jogo, virada para cima, sem alterar as suas cartas em jogo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">6</span>
+          <div>
+            <h4>Ativar habilidade (opcional)</h4>
+            <p>Se a carta enviada para a pilha tiver habilidade, o jogador deve expressar se a deseja ativar. Caso contrário, o turno encerra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. JOGAR POR CIMA -->
+<section id="porcima">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Jogar por Cima</h2>
+      <span class="section-icon">♠</span>
+    </div>
+
+    <div class="reveal">
+      <p>Durante <strong style="color:var(--gold)">qualquer turno</strong> (incluindo o seu próprio), um jogador pode efetuar uma "jogada por cima" para diminuir o número de cartas que tem em jogo — a única forma de reduzir as suas cartas.</p>
+
+      <div class="highlight">
+        🎯 <strong>"Jogar por cima"</strong> consiste em jogar, na pilha de jogo, uma carta igual <em>(em valor, não em naipe)</em> àquela que estiver no topo da pilha.
+      </div>
+
+      <div class="play-demo reveal">
+        <h4>Exemplo válido</h4>
+        <div class="demo-row">
+          <div>
+            <div class="demo-label" style="margin-bottom:0.4rem">Pilha de jogo</div>
+            <div class="demo-card-mini glow">9♣</div>
+          </div>
+          <div class="arrow">→</div>
+          <div>
+            <div class="demo-label" style="margin-bottom:0.4rem">Jogador B joga</div>
+            <div class="demo-card-mini red">9♥</div>
+          </div>
+          <div class="arrow">✓</div>
+          <div style="font-size:0.82rem; color:#6fbf73; max-width:160px">
+            Válido! Jogador B passa de 4 para 3 cartas.
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif; color:var(--white); margin:1.5rem 0 0.75rem; font-size:1.1rem">Penalidades — Jogadas Inválidas</h3>
+
+      <div class="highlight danger">
+        ⚠️ Só é válida <strong>uma "jogada por cima" por vez</strong>. Após uma jogada por cima bem sucedida, apenas uma nova carta jogada na pilha permite nova jogada por cima.
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">✗</span>
+          <div>
+            <h4>Por distração</h4>
+            <p>Jogar por cima após outro jogador já ter feito uma jogada por cima válida. O jogador devolve a carta e recebe <strong style="color:var(--red-light)">+1 carta de penalidade</strong> do baralho.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">✗</span>
+          <div>
+            <h4>Por derrota em disputa</h4>
+            <p>Tentar jogar por cima mas ser mais lento do que outro jogador. Devolve a carta e recebe <strong style="color:var(--red-light)">+1 carta de penalidade</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">✗</span>
+          <div>
+            <h4>Por erro na carta</h4>
+            <p>Jogar uma carta de valor diferente da que está no topo da pilha. Devolve a carta e recebe <strong style="color:var(--red-light)">+1 carta de penalidade</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif; color:var(--white); margin:1.5rem 0 0.75rem; font-size:1.1rem">Jogar por cima com carta de um oponente</h3>
+      <p>Se um jogador souber o valor de uma carta de um adversário (através de habilidades de cartas), pode jogar essa carta para a pilha. Se válida, pode escolher uma das suas cartas e passá-la <strong style="color:var(--gold)">virada para baixo</strong> ao oponente. Nenhum dos dois pode ver essa carta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FINALIZAÇÃO -->
+<section id="finalizacao">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">06</span>
+      <h2 class="section-title">Situações de Finalização</h2>
+      <span class="section-icon">♥</span>
+    </div>
+
+    <div class="reveal">
+      <div class="end-grid">
+        <div class="end-card">
+          <span class="end-icon">🗣️</span>
+          <h4>Gringo Normal</h4>
+          <p>Um jogador diz "Gringo" no final do seu turno. Todos os outros jogam um último turno. O jogo termina quando chegar de novo a vez do que "gringou".</p>
+        </div>
+        <div class="end-card">
+          <span class="end-icon">🃏</span>
+          <h4>Auto-Gringo</h4>
+          <p>Um jogador fica sem cartas após uma jogada por cima. O jogo termina quando chegar o turno desse jogador (ou do primeiro sem cartas, se houver vários).</p>
+        </div>
+        <div class="end-card">
+          <span class="end-icon">📭</span>
+          <h4>Gringo Forçado</h4>
+          <p>O baralho acaba durante um turno. O jogo termina assim que esse turno acabar. Prioridade máxima entre as três situações.</p>
+        </div>
+      </div>
+
+      <div class="highlight" style="margin-top:1.5rem">
+        ⚡ Prioridade entre situações: <strong style="color:var(--gold)">Gringo Forçado > Auto-Gringo > Gringo Normal</strong>. Se ocorrerem simultaneamente, prevalece a de maior prioridade.
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif; color:var(--white); margin:1.5rem 0 0.75rem; font-size:1.1rem">Fim do jogo</h3>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div><h4>Virar todas as cartas</h4><p>Todos os jogadores revelam as suas cartas viradas para cima.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div><h4>Somar pontuação</h4><p>Cada jogador soma os valores de todas as suas cartas e anuncia em voz alta.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div><h4>Declarar vencedor</h4><p>Ganha quem tiver a <strong style="color:var(--gold)">menor pontuação total</strong>. Em caso de empate, aplicam-se os critérios de desempate.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DESEMPATE -->
+<section id="desempate">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">07</span>
+      <h2 class="section-title">Critérios de Desempate</h2>
+      <span class="section-icon">♦</span>
+    </div>
+
+    <div class="reveal">
+      <p>Em caso de empate entre dois ou mais jogadores na menor pontuação, aplicam-se os seguintes critérios, pela ordem indicada:</p>
+
+      <div class="tiebreak-list">
+        <div class="tiebreak-item">
+          <div class="tb-num">1</div>
+          <div class="tb-text">
+            <h4>🃏 Joker em jogo</h4>
+            <p>Ganha quem tiver um ou mais Jokers, se a diferença de número de cartas for ≤ ao número de Jokers que possui.</p>
+          </div>
+        </div>
+        <div class="tiebreak-item">
+          <div class="tb-num">2</div>
+          <div class="tb-text">
+            <h4>🔢 Menor número de cartas</h4>
+            <p>Ganha quem tiver menos cartas em jogo (excluindo Jokers do critério anterior).</p>
+          </div>
+        </div>
+        <div class="tiebreak-item">
+          <div class="tb-num">3</div>
+          <div class="tb-text">
+            <h4>🎯 Menor valor absoluto de carta</h4>
+            <p>Ganha quem tiver, dentro do seu jogo, a carta com menor valor individual.</p>
+          </div>
+        </div>
+        <div class="tiebreak-item">
+          <div class="tb-num">4</div>
+          <div class="tb-text">
+            <h4>🗣️ Turno de quem gringou</h4>
+            <p>Se o jogo terminou em Gringo Normal, e quem gringou está em empate, esse jogador vence.</p>
+          </div>
+        </div>
+        <div class="tiebreak-item">
+          <div class="tb-num">5</div>
+          <div class="tb-text">
+            <h4>⏱️ Jogador que jogou há mais tempo</h4>
+            <p>Ganha quem jogou o seu turno há mais tempo, independentemente da situação de finalização.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">✉</span>
+      <h2 class="section-title">Contacto</h2>
+      <span class="section-icon">♦</span>
+    </div>
+
+    <div class="contact-wrapper reveal">
+      <div class="contact-info">
+        <p>Tens dúvidas sobre as regras, encontraste uma situação não coberta pelo regulamento, ou tens sugestões para melhorar o jogo?</p>
+        <p>Entra em contacto connosco — adoramos receber feedback dos jogadores.</p>
+        <a href="mailto:grillfeup@gmail.com" class="contact-email-link">
+          ✉ grillfeup@gmail.com
+        </a>
+        <p class="form-note" style="margin-top:1rem">Ou usa o formulário ao lado — responderemos o mais brevemente possível.</p>
+      </div>
+
+      <div>
+        <!-- 
+          INSTRUÇÕES FORMSPREE:
+          1. Vai a https://formspree.io e cria uma conta gratuita
+          2. Cria um novo Form apontado para grillfeup@gmail.com
+          3. Substitui "YOUR_FORM_ID" pelo ID que o Formspree te dá (ex: xbjnkpqz)
+          O plano gratuito inclui 50 submissões/mês — mais do que suficiente.
+        -->
+        <form class="contact-form" id="contactForm"
+              action="https://formspree.io/f/maqvdbke"
+              method="POST">
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" name="name" placeholder="O teu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="teu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" rows="4" placeholder="A tua dúvida ou sugestão..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar mensagem ♠</button>
+          <div class="form-success" id="formSuccess">
+            ✓ Mensagem enviada! Responderemos em breve.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="suits">♠ ♥ ♣ ♦</div>
+  <p>Jogo do Gringo — Regras Oficiais</p>
+  <p style="margin-top:0.3rem">GRILL © 2024 · Todos os direitos reservados</p>
+</footer>
+
+<script>
+  // ── HAMBURGER ──────────────────────────────────────────────
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('nav')) {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+  });
+
+  // ── ABILITY POPUPS ─────────────────────────────────────────
+  function toggleAbility(id) {
+    const popup = document.getElementById('popup-' + id);
+    const card  = document.getElementById('card-' + id);
+    const all   = document.querySelectorAll('.ability-popup');
+    const allCards = document.querySelectorAll('.ability-card');
+
+    const wasActive = popup.classList.contains('active');
+
+    all.forEach(p => p.classList.remove('active'));
+    allCards.forEach(c => c.classList.remove('active'));
+
+    if (!wasActive) {
+      popup.classList.add('active');
+      card.classList.add('active');
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.ability-card-wrap')) {
+      document.querySelectorAll('.ability-popup').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ability-card').forEach(c => c.classList.remove('active'));
+    }
+  });
+
+  // ── CONTACT FORM ───────────────────────────────────────────
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'A enviar…';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          document.getElementById('formSuccess').style.display = 'block';
+          btn.style.display = 'none';
+        } else {
+          btn.textContent = 'Erro — tenta novamente';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Erro — tenta novamente';
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // ── SCROLL REVEAL ──────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── SMOOTH NAV CLOSE ───────────────────────────────────────
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
